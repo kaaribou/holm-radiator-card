@@ -4,6 +4,8 @@
 ![Version](https://img.shields.io/github/v/release/kaaribou/holm-radiator-card)
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2025.1%2B-03a9f4)
 
+🇫🇷 Français · [🇬🇧 English](README.en.md)
+
 **Vos radiateurs électriques à fil pilote, enfin lisibles : on voit d'un coup d'œil le mode, s'il chauffe vraiment, et ce qu'il consomme.**
 
 HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** (entité `select` avec les modes Arrêt / Hors-gel / Éco / Confort −2 / Confort −1 / Confort) et fonctionne aussi avec une entité `climate` à préréglages. Chaque mode a son ambiance, et le radiateur **s'anime seulement quand il consomme réellement**.
@@ -22,6 +24,11 @@ HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** 
 | Présentation carte | Présentation compacte |
 |---|---|
 | ![Carte](docs/images/cartes.png) | ![Compacte](docs/images/compacte.png) |
+
+
+### 🆕 Nouveautés de la 1.1.0
+
+- 🌍 **La carte parle 8 langues** : français, anglais, allemand, espagnol, italien, néerlandais, portugais et polonais, éditeur compris. Elle suit la langue de votre profil Home Assistant (anglais si votre langue n'est pas traduite) ; l'option `language` permet d'en imposer une.
 
 ---
 
@@ -57,6 +64,7 @@ Les libellés des modes sont reconnus automatiquement, en anglais ou en françai
 
 | Option | Description | Par défaut |
 |---|---|---|
+| `language` | Langue : `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | celle du profil |
 | `entity` | Radiateur : `select`, `input_select` ou `climate` (**obligatoire**) | — |
 | `name` | Nom affiché | nom de l'entité |
 | `layout` | `card` (carte) ou `compact` (une ligne) | `card` |
