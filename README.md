@@ -20,13 +20,21 @@ HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** 
 - 🔘 **Six modes en un toucher**, réponse immédiate à l'écran.
 - 📐 **Deux présentations** : carte (deux par ligne sur mobile) ou **compacte** sur une ligne.
 - 🔎 **Détection automatique** des capteurs de puissance, d'énergie et de température, modifiables si besoin.
+- ⏱️ **Minuteur d'arrêt** (option) : « chauffe pendant 1 h puis arrête-toi », avec le décompte sur la carte.
 
 | Présentation carte | Présentation compacte |
 |---|---|
 | ![Carte](docs/images/cartes.png) | ![Compacte](docs/images/compacte.png) |
 
 
-### 🆕 Nouveautés de la 1.1.0
+### 🆕 Nouveautés de la 1.2.0
+
+- ⏱️ **Minuteur d'arrêt** : un bouton chronomètre sur la carte ouvre une fenêtre pour choisir une durée (15 min à 8 h) et démarrer. Si le radiateur est à l'arrêt, il passe en Confort (ou le mode de votre choix) ; à la fin, il **s'arrête tout seul**. Le décompte s'affiche sur la carte, avec **+15 min**, **Pause** et **Annuler**.
+- 🪄 **Création en un clic** dans l'éditeur : le bouton « Créer le minuteur et l'arrêt automatique » crée le minuteur et l'automatisation d'arrêt pour vous (compte administrateur).
+
+Voir [Minuteur d'arrêt](#minuteur-darrêt) plus bas.
+
+### Nouveautés de la 1.1.0
 
 - 🌍 **La carte parle 8 langues** : français, anglais, allemand, espagnol, italien, néerlandais, portugais et polonais, éditeur compris. Elle suit la langue de votre profil Home Assistant (anglais si votre langue n'est pas traduite) ; l'option `language` permet d'en imposer une.
 
@@ -60,6 +68,28 @@ entity: select.radiateur_salon
 
 Les libellés des modes sont reconnus automatiquement, en anglais ou en français (`Comfort` / `Confort`, `Eco`, `Anti-freeze` / `Hors-gel`, `Comfort-1`, `Comfort-2`, `Off` / `Arrêt`). Avec une entité `climate`, ce sont ses préréglages qui servent de modes.
 
+## Minuteur d'arrêt
+
+Pour chauffer une pièce un moment puis l'oublier : salle de bain, sèche-serviette, salle de cinéma, chambre d'amis…
+
+| Sur la carte | Choisir la durée | Pendant le décompte |
+|---|---|---|
+| ![Décompte sur la carte](docs/images/minuteur-cartes.png) | ![Choix de la durée](docs/images/minuteur-choix.png) | ![Décompte](docs/images/minuteur-decompte.png) |
+
+- Le **bouton chronomètre** apparaît dans l'entête de la carte (et dans la version compacte). Quand le minuteur tourne, il affiche le temps restant.
+- Un toucher ouvre la fenêtre : choisissez **15 min, 30 min, 1 h, 2 h, 4 h ou 8 h**, puis **Démarrer**. L'heure d'arrêt est indiquée.
+- Si le radiateur était **à l'arrêt**, il passe en **Confort** (ou le mode choisi avec `timer_mode`) au démarrage. S'il chauffait déjà, il garde son mode.
+- Pendant le décompte : **+15 min**, **Pause / Reprendre** et **Annuler**.
+- À **0**, le radiateur passe sur **Arrêt**. Mettre le radiateur sur Arrêt à la main annule aussi le minuteur.
+
+Le minuteur est une entité `timer` de Home Assistant et l'arrêt est fait par une automatisation : tout continue **même si aucun écran n'est ouvert**, et survit à un redémarrage.
+
+**Mise en place** : dans l'éditeur de la carte, en bas, cliquez sur **Créer le minuteur et l'arrêt automatique** (compte administrateur). La carte crée le minuteur `timer.arret_programme_…` et l'automatisation « HOLM Radiateur — Arrêt programmé … », puis remplit l'option `timer_entity`.
+
+![Éditeur : minuteur](docs/images/minuteur-editeur.png)
+
+> 💡 Vous voulez aussi une notification à la fin ? Ouvrez l'automatisation « HOLM Radiateur — Arrêt programmé … » dans **Paramètres → Automatisations** et ajoutez une action de notification.
+
 ## Options
 
 | Option | Description | Par défaut |
@@ -71,6 +101,9 @@ Les libellés des modes sont reconnus automatiquement, en anglais ou en françai
 | `show_power` / `show_energy` / `show_temperature` | Afficher la puissance / l'énergie du jour / la température | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Capteurs à utiliser à la place de ceux détectés | automatique |
 | `icon` | Icône | radiateur |
+| `timer_entity` | Minuteur d'arrêt (entité `timer`) : affiche le bouton chronomètre | — |
+| `timer_mode` | Mode pris au démarrage du minuteur si le radiateur est à l'arrêt : `comfort`, `comfort1`, `comfort2`, `eco`, `frost` | `comfort` |
+| `timer_durations` | Durées proposées, en minutes (liste) | `[15, 30, 60, 120, 240, 480]` |
 
 ## FAQ
 
@@ -79,6 +112,7 @@ Les libellés des modes sont reconnus automatiquement, en anglais ou en françai
 | Pas de puissance ni d'énergie | Aucun capteur n'a été trouvé sur le même appareil : indiquez `power_entity` / `energy_entity`. |
 | Pas de température | Aucune sonde dans la même pièce : indiquez `temperature_entity`, ou rangez le radiateur et la sonde dans la même pièce. |
 | Un mode manque | Le radiateur ne le propose pas dans ses options. |
+| Le minuteur arrive à 0 mais le radiateur ne s'arrête pas | L'automatisation d'arrêt n'est pas installée : la fenêtre du minuteur l'indique, un administrateur peut cliquer sur **Installer**. |
 | La nouvelle version ne s'affiche pas | Videz le cache (Ctrl + F5). |
 
 ---

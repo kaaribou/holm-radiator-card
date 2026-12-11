@@ -20,6 +20,7 @@ HOLM Radiator Card is made for **pilot-wire electric radiators** (a `select` ent
 - 🔘 **Six modes in one tap**, with instant feedback on screen.
 - 📐 **Two layouts**: card (two per row on mobile) or **compact** on one row.
 - 🔎 **Automatic detection** of the power, energy and temperature sensors, editable if needed.
+- ⏱️ **Off timer** (optional): "heat for 1 h, then turn off", with the countdown on the card.
 - 🌍 **8 languages**: English, French, German, Spanish, Italian, Dutch, Portuguese and Polish.
 
 | Card layout | Compact layout |
@@ -28,7 +29,14 @@ HOLM Radiator Card is made for **pilot-wire electric radiators** (a `select` ent
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.1.0
+### 🆕 What's new in 1.2.0
+
+- ⏱️ **Off timer**: a stopwatch button on the card opens a window to pick a duration (15 min to 8 h) and start. If the radiator is off, it switches to Comfort (or the mode of your choice); at the end, it **turns itself off**. The countdown shows on the card, with **+15 min**, **Pause** and **Cancel**.
+- 🪄 **One-click setup** in the editor: the "Create the timer and the automatic turn-off" button creates the timer and the turn-off automation for you (administrator account).
+
+See [Off timer](#off-timer) below.
+
+### What's new in 1.1.0
 
 - 🌍 **The card speaks 8 languages**: English, French, German, Spanish, Italian, Dutch, Portuguese and Polish, editor included. It follows the language of your Home Assistant profile (English if your language isn't translated yet); the `language` option lets you force one.
 
@@ -62,6 +70,28 @@ entity: select.living_room_radiator
 
 Mode labels are recognised automatically, in English or French (`Comfort` / `Confort`, `Eco`, `Anti-freeze` / `Hors-gel`, `Comfort-1`, `Comfort-2`, `Off` / `Arrêt`). With a `climate` entity, its presets are used as modes.
 
+## Off timer
+
+To heat a room for a while and then forget about it: bathroom, towel rail, home cinema, guest room…
+
+| On the card | Pick the duration | During the countdown |
+|---|---|---|
+| ![Countdown on the card](docs/images/minuteur-cartes.png) | ![Pick the duration](docs/images/minuteur-choix.png) | ![Countdown](docs/images/minuteur-decompte.png) |
+
+- The **stopwatch button** shows in the card header (and in the compact layout). While the timer runs, it shows the time left.
+- A tap opens the window: pick **15 min, 30 min, 1 h, 2 h, 4 h or 8 h**, then **Start**. The turn-off time is shown.
+- If the radiator was **off**, it switches to **Comfort** (or the mode set with `timer_mode`) when the timer starts. If it was already heating, it keeps its mode.
+- During the countdown: **+15 min**, **Pause / Resume** and **Cancel**.
+- At **0**, the radiator switches to **Off**. Setting the radiator to Off by hand also cancels the timer.
+
+The timer is a Home Assistant `timer` entity and the turn-off is done by an automation: everything keeps working **even with no screen open**, and survives a restart.
+
+**Setup**: in the card editor, at the bottom, click **Create the timer and the automatic turn-off** (administrator account). The card creates the timer and the "HOLM Radiateur — …" automation, then fills in the `timer_entity` option.
+
+![Editor: timer](docs/images/minuteur-editeur.png)
+
+> 💡 Want a notification at the end too? Open the "HOLM Radiateur — …" automation in **Settings → Automations** and add a notify action.
+
 ## Options
 
 | Option | Description | Default |
@@ -73,6 +103,9 @@ Mode labels are recognised automatically, in English or French (`Comfort` / `Con
 | `show_power` / `show_energy` / `show_temperature` | Show power / today's energy / temperature | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Sensors to use instead of the detected ones | automatic |
 | `icon` | Icon | radiator |
+| `timer_entity` | Off timer (`timer` entity): shows the stopwatch button | — |
+| `timer_mode` | Mode used when the timer starts if the radiator is off: `comfort`, `comfort1`, `comfort2`, `eco`, `frost` | `comfort` |
+| `timer_durations` | Durations offered, in minutes (list) | `[15, 30, 60, 120, 240, 480]` |
 
 ## FAQ
 
@@ -82,6 +115,7 @@ Mode labels are recognised automatically, in English or French (`Comfort` / `Con
 | No temperature | No sensor in the same room: set `temperature_entity`, or put the radiator and the sensor in the same room. |
 | A mode is missing | The radiator doesn't offer it in its options. |
 | The card is not in my language | Set `language` in the card, or open an issue to suggest a translation. |
+| The timer reaches 0 but the radiator doesn't turn off | The turn-off automation isn't installed: the timer window says so, and an administrator can click **Install**. |
 | The new version doesn't show | Clear the cache (Ctrl + F5). |
 
 ---
