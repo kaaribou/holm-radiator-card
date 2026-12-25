@@ -18,7 +18,7 @@ HOLM Radiator Card is made for **pilot-wire electric radiators** (a `select` ent
 - ⚡ **Real animation**: heat waves only rise when the radiator draws power; otherwise “idle”.
 - 📊 **Three useful figures**: instant power, **today's energy** (Home Assistant statistics, no helper) and room temperature.
 - 🔘 **Six modes in one tap**, with instant feedback on screen.
-- 📐 **Two layouts**: card (two per row on mobile) or **compact** on one row.
+- 📐 **Two layouts**: card (two per row on mobile) or **compact** on one row, with the **room temperature** in a pill.
 - 🔎 **Automatic detection** of the power, energy and temperature sensors, editable if needed.
 - ⏱️ **Off timer** (optional): "heat for 1 h, then turn off", with the countdown on the card.
 - 🌍 **8 languages**: English, French, German, Spanish, Italian, Dutch, Portuguese and Polish.
@@ -29,7 +29,11 @@ HOLM Radiator Card is made for **pilot-wire electric radiators** (a `select` ent
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.2.0
+### 🆕 What's new in 1.3.0
+
+- 🌡️ **Room temperature in the compact layout** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1), idea by kurtenweb): a pill with the house-thermometer icon, right before the mode buttons. It is exactly the one from **HOLM Climate Card** (same icon, font and size), so both cards match in the same dashboard. Tapping it opens the sensor's history. See [Compact layout](#compact-layout).
+
+### What's new in 1.2.0
 
 - ⏱️ **Off timer**: a stopwatch button on the card opens a window to pick a duration (15 min to 8 h) and start. If the radiator is off, it switches to Comfort (or the mode of your choice); at the end, it **turns itself off**. The countdown shows on the card, with **+15 min**, **Pause** and **Cancel**.
 - 🪄 **One-click setup** in the editor: the "Create the timer and the automatic turn-off" button creates the timer and the turn-off automation for you (administrator account).
@@ -70,6 +74,26 @@ entity: select.living_room_radiator
 
 Mode labels are recognised automatically, in English or French (`Comfort` / `Confort`, `Eco`, `Anti-freeze` / `Hors-gel`, `Comfort-1`, `Comfort-2`, `Off` / `Arrêt`). With a `climate` entity, its presets are used as modes.
 
+## Compact layout
+
+With `layout: compact`, the radiator fits on one line: its icon, name and mode (with the power while heating), the [off timer](#off-timer) stopwatch if configured, the **temperature pill**, then the six mode buttons.
+
+![HOLM Climate card and radiators in compact layout](docs/images/compacte-temperature.png)
+
+*At the top, a compact HOLM Climate card; below, two radiators: the temperature pill is the same on both cards ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)).*
+
+- **Temperature pill** (🏠 21.8°): the room temperature, with one decimal. It comes from the sensor found in the same area as the radiator, from the one picked in **Temperature sensor** (`temperature_entity`), or from the thermostat itself for a `climate` entity.
+- **Tap** the pill to open the sensor's dialog and history.
+- **Hide it**: untick **Room temperature** (`show_temperature: false`); this also hides the temperature in the card layout. Without a sensor, the pill doesn't show.
+- **On a narrow card** (phone), the mode buttons move to a second line; the name, stopwatch and pill stay on the first.
+
+```yaml
+type: custom:holm-radiator-card
+entity: select.bathroom_radiator
+layout: compact
+temperature_entity: sensor.bathroom_temperature   # optional: detected otherwise
+```
+
 ## Off timer
 
 To heat a room for a while and then forget about it: bathroom, towel rail, home cinema, guest room…
@@ -100,7 +124,7 @@ The timer is a Home Assistant `timer` entity and the turn-off is done by an auto
 | `entity` | Radiator: `select`, `input_select` or `climate` (**required**) | — |
 | `name` | Displayed name | entity name |
 | `layout` | `card` or `compact` (one row) | `card` |
-| `show_power` / `show_energy` / `show_temperature` | Show power / today's energy / temperature | `true` |
+| `show_power` / `show_energy` / `show_temperature` | Show power / today's energy / temperature (compact: the temperature pill) | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Sensors to use instead of the detected ones | automatic |
 | `icon` | Icon | radiator |
 | `timer_entity` | Off timer (`timer` entity): shows the stopwatch button | — |

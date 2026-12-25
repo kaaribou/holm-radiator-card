@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+- **Température de la pièce en présentation compacte** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)) : pastille 🏠 avant les boutons de mode, identique à celle de HOLM Climate Card (icône, typographie, dimensions) ; un toucher ouvre la fiche de la sonde. Suit l'option `show_temperature` ; masquée sans sonde.
+- Images du README mises à jour.
+
 ## 1.2.0
 - **Minuteur d'arrêt** (option `timer_entity`) : bouton chronomètre sur la carte (carte et compacte), fenêtre de choix de la durée (15 min à 8 h, option `timer_durations`), décompte sur la carte, **+15 min**, **Pause / Reprendre**, **Annuler**. Si le radiateur est à l'arrêt, il passe en Confort au démarrage (option `timer_mode`) ; à 0, une automatisation le met sur Arrêt. Mettre le radiateur sur Arrêt à la main annule le minuteur.
 - Éditeur : bouton **Créer le minuteur et l'arrêt automatique** (crée l'entité `timer` et l'automatisation d'arrêt), et **Installer** si l'automatisation manque.

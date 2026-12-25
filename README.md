@@ -18,7 +18,7 @@ HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** 
 - ⚡ **Animation réelle** : les ondes de chaleur ne montent que si le radiateur consomme ; sinon « en attente ».
 - 📊 **Trois chiffres utiles** : puissance instantanée, **énergie du jour** (statistiques de Home Assistant, sans helper) et température de la pièce.
 - 🔘 **Six modes en un toucher**, réponse immédiate à l'écran.
-- 📐 **Deux présentations** : carte (deux par ligne sur mobile) ou **compacte** sur une ligne.
+- 📐 **Deux présentations** : carte (deux par ligne sur mobile) ou **compacte** sur une ligne, avec la **température de la pièce** dans une pastille.
 - 🔎 **Détection automatique** des capteurs de puissance, d'énergie et de température, modifiables si besoin.
 - ⏱️ **Minuteur d'arrêt** (option) : « chauffe pendant 1 h puis arrête-toi », avec le décompte sur la carte.
 
@@ -27,7 +27,11 @@ HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** 
 | ![Carte](docs/images/cartes.png) | ![Compacte](docs/images/compacte.png) |
 
 
-### 🆕 Nouveautés de la 1.2.0
+### 🆕 Nouveautés de la 1.3.0
+
+- 🌡️ **Température de la pièce en présentation compacte** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1), idée de kurtenweb) : une pastille avec l'icône maison-thermomètre, juste avant les boutons de mode. Elle reprend exactement celle de **HOLM Climate Card** (même icône, même typographie, mêmes dimensions) pour que les deux cartes se ressemblent dans un même tableau de bord. Un toucher ouvre l'historique de la sonde. Voir [Présentation compacte](#présentation-compacte).
+
+### Nouveautés de la 1.2.0
 
 - ⏱️ **Minuteur d'arrêt** : un bouton chronomètre sur la carte ouvre une fenêtre pour choisir une durée (15 min à 8 h) et démarrer. Si le radiateur est à l'arrêt, il passe en Confort (ou le mode de votre choix) ; à la fin, il **s'arrête tout seul**. Le décompte s'affiche sur la carte, avec **+15 min**, **Pause** et **Annuler**.
 - 🪄 **Création en un clic** dans l'éditeur : le bouton « Créer le minuteur et l'arrêt automatique » crée le minuteur et l'automatisation d'arrêt pour vous (compte administrateur).
@@ -68,6 +72,26 @@ entity: select.radiateur_salon
 
 Les libellés des modes sont reconnus automatiquement, en anglais ou en français (`Comfort` / `Confort`, `Eco`, `Anti-freeze` / `Hors-gel`, `Comfort-1`, `Comfort-2`, `Off` / `Arrêt`). Avec une entité `climate`, ce sont ses préréglages qui servent de modes.
 
+## Présentation compacte
+
+Avec `layout: compact`, le radiateur tient sur une ligne : son icône, son nom et son mode (avec la puissance quand il chauffe), le chronomètre du [minuteur](#minuteur-darrêt) s'il est configuré, la **pastille de température**, puis les six boutons de mode.
+
+![Carte HOLM Climate et radiateurs en présentation compacte](docs/images/compacte-temperature.png)
+
+*En haut, une carte HOLM Climate compacte ; dessous, deux radiateurs : la pastille de température est la même sur les deux cartes ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)).*
+
+- **Pastille de température** (🏠 21,8°) : la température de la pièce, avec une décimale. Elle vient de la sonde détectée dans la même pièce que le radiateur, de celle choisie dans **Capteur de température** (`temperature_entity`), ou du thermostat lui-même pour une entité `climate`.
+- **Un toucher** sur la pastille ouvre la fiche de la sonde, avec son historique.
+- **Masquer** : décochez **Température pièce** (`show_temperature: false`) ; l'option masque aussi la température en présentation carte. Sans sonde trouvée, la pastille n'apparaît pas.
+- **Sur une carte étroite** (téléphone), les boutons de mode passent sur une deuxième ligne ; le nom, le chronomètre et la pastille restent sur la première.
+
+```yaml
+type: custom:holm-radiator-card
+entity: select.radiateur_salle_de_bain
+layout: compact
+temperature_entity: sensor.salle_de_bain_temperature   # facultatif : détectée sinon
+```
+
 ## Minuteur d'arrêt
 
 Pour chauffer une pièce un moment puis l'oublier : salle de bain, sèche-serviette, salle de cinéma, chambre d'amis…
@@ -98,7 +122,7 @@ Le minuteur est une entité `timer` de Home Assistant et l'arrêt est fait par u
 | `entity` | Radiateur : `select`, `input_select` ou `climate` (**obligatoire**) | — |
 | `name` | Nom affiché | nom de l'entité |
 | `layout` | `card` (carte) ou `compact` (une ligne) | `card` |
-| `show_power` / `show_energy` / `show_temperature` | Afficher la puissance / l'énergie du jour / la température | `true` |
+| `show_power` / `show_energy` / `show_temperature` | Afficher la puissance / l'énergie du jour / la température (en compacte : la pastille de température) | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Capteurs à utiliser à la place de ceux détectés | automatique |
 | `icon` | Icône | radiateur |
 | `timer_entity` | Minuteur d'arrêt (entité `timer`) : affiche le bouton chronomètre | — |

@@ -1,4 +1,4 @@
-/* holm-radiator-card — https://github.com/kaaribou/holm-radiator-card — licence MIT — v1.2.0 */
+/* holm-radiator-card — https://github.com/kaaribou/holm-radiator-card — licence MIT — v1.3.0 */
 /* HOLM Radiator Card — v2
  * Carte pour radiateurs électriques fil pilote (select Off/Comfort/Eco/
  * Anti-freeze/Comfort-1/Comfort-2) ou entité climate à préréglages.
@@ -272,6 +272,13 @@
       }
       this._render();
     }
+    // température de la pièce : celle du thermostat (climate) ou de la sonde détectée / choisie ; null si masquée ou absente
+    _roomTemp() {
+      const so = this._so, cfg = this._config;
+      if (!cfg.show_temperature || !so) return null;
+      if (this._isClimate() && so.attributes.current_temperature != null) return so.attributes.current_temperature;
+      return this._num(this._auto.temp);
+    }
     _num(id) {
       const s = id && this._hass.states[id];
       if (!s || isNaN(parseFloat(s.state))) return null;
@@ -326,6 +333,7 @@
             <div class="status"><span class="dot"></span><span id="status"></span></div>
           </div>
           <button class="tmb" id="tmb" title="${_("Arrêt programmé")}"><ha-icon id="tmi" icon="mdi:timer-outline"></ha-icon><span id="tmt"></span></button>
+          <button class="hcur" id="hcur" title="${_("Température pièce")}"><ha-icon icon="mdi:home-thermometer-outline"></ha-icon><span id="hcurt"></span></button>
           <div class="modes sm" id="modes"></div>
         </div>
         <div class="na" id="na">${_("Indisponible")}</div>`
@@ -365,6 +373,12 @@
       const more = () => this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._config.entity }, bubbles: true, composed: true }));
       ["head", "head2"].forEach((id) => this.$(id) && this.$(id).addEventListener("click", more));
       this.$("tmb").addEventListener("click", (e) => { e.stopPropagation(); this._openTimer(); });
+      // #1 : pastille de température (compacte) : un toucher ouvre l'historique de la sonde
+      if (this.$("hcur")) this.$("hcur").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = this._isClimate() && !this._auto.temp ? this._config.entity : this._auto.temp;
+        if (id) this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: id }, bubbles: true, composed: true }));
+      });
       this._built = true;
     }
 
@@ -397,6 +411,10 @@
       $("status").textContent = status;
 
       if (!$("mlabel")) {
+        // #1 : même pastille de température que la carte HOLM Climate en compacte
+        const tc = this._roomTemp();
+        $("hcur").style.display = tc == null ? "none" : "";
+        $("hcurt").textContent = tc == null ? "" : `${fmtN(tc, 1)}°`;
         this._renderModes(mode, true);
         return;
       }
@@ -409,7 +427,7 @@
       const stats = [];
       if (hasPower) stats.push({ icon: "mdi:flash", v: fmtPower(p || 0), t: _("Puissance"), hot: p > ACTIVE_W });
       if (cfg.show_energy && this._auto.energy) stats.push({ icon: "mdi:lightning-bolt-circle", v: fmtEnergy(this._energyToday), t: _("Aujourd'hui") });
-      const tv = cfg.show_temperature ? (this._isClimate() && so.attributes.current_temperature != null ? so.attributes.current_temperature : this._num(this._auto.temp)) : null;
+      const tv = this._roomTemp();
       if (tv != null) stats.push({ icon: "mdi:home-thermometer-outline", v: `${fmtN(tv, 1)}°`, t: _("Pièce") });
       const sb = $("stats");
       sb.style.display = stats.length ? "" : "none";
@@ -654,6 +672,11 @@
       .modes.sm .mode { flex: 0 0 30px; width: 30px; height: 32px; border-radius: 10px; }
       .modes.sm .mode ha-icon { --mdc-icon-size: 18px; }
       .modes.sm .mode em { font-size: 8.5px; top: -4px; right: -4px; }
+      /* #1 : pastille de température, identique à celle de HOLM Climate Card en compacte */
+      .hcur { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; height: 30px; padding: 0 8px; border-radius: 10px; font-size: 15px; font-weight: 700;
+        font-variant-numeric: tabular-nums; color: var(--tx); background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); transition: background .2s, color .2s; }
+      .hcur ha-icon { --mdc-icon-size: 16px; color: var(--tx2); }
+      .hcur:hover { background: rgba(255,255,255,.08); }
 
       @container (max-width: 200px) {
         .wrap { padding: 10px 9px; }
@@ -937,4 +960,4 @@
   }
 })();
 
-console.info("%c HOLM-RADIATOR %c 1.2.0 ", "background:#ff7a28;color:#111;border-radius:3px 0 0 3px", "background:#123;color:#fff;border-radius:0 3px 3px 0");
+console.info("%c HOLM-RADIATOR %c 1.3.0 ", "background:#ff7a28;color:#111;border-radius:3px 0 0 3px", "background:#123;color:#fff;border-radius:0 3px 3px 0");
