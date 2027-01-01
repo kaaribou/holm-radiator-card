@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+- **Historique de la température façon HOLM Climate Card** ([#2](https://github.com/kaaribou/holm-radiator-card/issues/2)) : un toucher sur la pastille (compacte) ou sur la tuile **Pièce** (carte) ouvre une fenêtre d'historique : périodes 6 h / 24 h / 48 h / 7 j, statistiques (actuelle, min, max, moyenne), courbe avec survol, thème clair.
+- Propre au radiateur : bandes de couleur selon le mode (Confort, Confort −1 / −2, Éco, Hors-gel), temps passé dans chaque mode, barre et durée **En chauffe** avec un capteur de puissance, consigne en pointillés pour une entité `climate`.
+- Options `temperature_tap` (`holm` par défaut, ou `more-info` pour l'historique natif) et `graph_hours` (24 h par défaut), dans l'éditeur.
+- Traductions dans les 8 langues.
+
 ## 1.3.0
 - **Température de la pièce en présentation compacte** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)) : pastille 🏠 avant les boutons de mode, identique à celle de HOLM Climate Card (icône, typographie, dimensions) ; un toucher ouvre la fiche de la sonde. Suit l'option `show_temperature` ; masquée sans sonde.
 - Images du README mises à jour.

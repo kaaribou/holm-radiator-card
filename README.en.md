@@ -29,7 +29,12 @@ HOLM Radiator Card is made for **pilot-wire electric radiators** (a `select` ent
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.3.0
+### 🆕 What's new in 1.4.0
+
+- 📈 **Temperature history like HOLM Climate Card** ([#2](https://github.com/kaaribou/holm-radiator-card/issues/2), idea by kurtenweb): tapping the temperature (pill in the compact layout, **Room** tile in the card layout) opens the same history window as HOLM Climate Card: 6 h, 24 h, 48 h and 7 d periods, statistics and a chart with hover. On top of that, **coloured bands show the radiator's mode** (Comfort, Eco, Frost protection…) and an orange bar shows **when it is really heating**. See [Temperature history](#temperature-history).
+- Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.3.0
 
 - 🌡️ **Room temperature in the compact layout** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1), idea by kurtenweb): a pill with the house-thermometer icon, right before the mode buttons. It is exactly the one from **HOLM Climate Card** (same icon, font and size), so both cards match in the same dashboard. Tapping it opens the sensor's history. See [Compact layout](#compact-layout).
 
@@ -83,7 +88,7 @@ With `layout: compact`, the radiator fits on one line: its icon, name and mode (
 *At the top, a compact HOLM Climate card; below, two radiators: the temperature pill is the same on both cards ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)).*
 
 - **Temperature pill** (🏠 21.8°): the room temperature, with one decimal. It comes from the sensor found in the same area as the radiator, from the one picked in **Temperature sensor** (`temperature_entity`), or from the thermostat itself for a `climate` entity.
-- **Tap** the pill to open the sensor's dialog and history.
+- **Tap** the pill to open the [temperature history](#temperature-history).
 - **Hide it**: untick **Room temperature** (`show_temperature: false`); this also hides the temperature in the card layout. Without a sensor, the pill doesn't show.
 - **On a narrow card** (phone), the mode buttons move to a second line; the name, stopwatch and pill stay on the first.
 
@@ -92,6 +97,41 @@ type: custom:holm-radiator-card
 entity: select.bathroom_radiator
 layout: compact
 temperature_entity: sensor.bathroom_temperature   # optional: detected otherwise
+```
+
+## Temperature history
+
+Tapping the temperature opens a history window, the same as in **HOLM Climate Card**:
+
+- in the **compact** layout: the 🏠 pill;
+- in the **card** layout: the **Room** tile (under the radiator).
+
+![Temperature history of a radiator](docs/images/historique-en.png)
+
+*Fake data.*
+
+What the window shows, from top to bottom:
+
+- **Header**: the radiator's name and **"Room temperature"**; on the right, the **periods** (6 h, 24 h, 48 h, 7 d; the default one comes from `graph_hours`) and the cross to close (or the Esc key, or tap outside).
+- **Statistics** for the period:
+  - **Current**, **Min**, **Max**, **Average**: the room temperature;
+  - **Heating** (orange edge): the time the radiator really drew power (above 5 W). Only if the card knows a **power sensor**;
+  - one tile per **mode** used (**Comfort**, **Comfort −1°**, **Comfort −2°**, **Eco**, **Frost protection**), edged with the mode's colour: the time spent in that mode. Off has no tile.
+- **Chart**:
+  - **orange line**: the room temperature (room sensor, or the thermostat's for a `climate` entity);
+  - **coloured background bands**: the radiator's mode at each moment, with the colours of the card's buttons (Comfort orange, Comfort −1 / −2 amber, Eco green, Frost protection blue; nothing when off). You can see the effect of each mode on the temperature;
+  - **orange bar at the bottom**: when the radiator was really heating (power sensor);
+  - **white dashes**: the setpoint, for a `climate` entity that has one;
+  - **hover / touch**: a bubble gives the time, temperature and mode at that moment (and the setpoint).
+- **Legend**: only the items present in the period.
+
+To keep Home Assistant's native history, choose **Tap on the temperature → Home Assistant history** in the editor (`temperature_tap: more-info`).
+
+```yaml
+type: custom:holm-radiator-card
+entity: select.office_radiator
+graph_hours: 48            # period opened by default (24 by default)
+# temperature_tap: more-info   # Home Assistant's native history
 ```
 
 ## Off timer
@@ -126,6 +166,8 @@ The timer is a Home Assistant `timer` entity and the turn-off is done by an auto
 | `layout` | `card` or `compact` (one row) | `card` |
 | `show_power` / `show_energy` / `show_temperature` | Show power / today's energy / temperature (compact: the temperature pill) | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Sensors to use instead of the detected ones | automatic |
+| `temperature_tap` | Tap on the temperature: `holm` (HOLM history window) or `more-info` (Home Assistant history) | `holm` |
+| `graph_hours` | Period opened by default in the history, in hours (1 to 168) | `24` |
 | `icon` | Icon | radiator |
 | `timer_entity` | Off timer (`timer` entity): shows the stopwatch button | — |
 | `timer_mode` | Mode used when the timer starts if the radiator is off: `comfort`, `comfort1`, `comfort2`, `eco`, `frost` | `comfort` |

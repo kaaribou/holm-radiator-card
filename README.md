@@ -27,7 +27,12 @@ HOLM Radiator Card est faite pour les **radiateurs électriques à fil pilote** 
 | ![Carte](docs/images/cartes.png) | ![Compacte](docs/images/compacte.png) |
 
 
-### 🆕 Nouveautés de la 1.3.0
+### 🆕 Nouveautés de la 1.4.0
+
+- 📈 **Historique de la température façon HOLM Climate Card** ([#2](https://github.com/kaaribou/holm-radiator-card/issues/2), idée de kurtenweb) : un toucher sur la température (pastille en présentation compacte, tuile **Pièce** en présentation carte) ouvre la même fenêtre d'historique que HOLM Climate Card : périodes 6 h, 24 h, 48 h et 7 j, statistiques et courbe avec survol. En plus, des **bandes de couleur montrent le mode du radiateur** (Confort, Éco, Hors-gel…) et une barre orange montre **quand il chauffe vraiment**. Voir [Historique de la température](#historique-de-la-température).
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.3.0
 
 - 🌡️ **Température de la pièce en présentation compacte** ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1), idée de kurtenweb) : une pastille avec l'icône maison-thermomètre, juste avant les boutons de mode. Elle reprend exactement celle de **HOLM Climate Card** (même icône, même typographie, mêmes dimensions) pour que les deux cartes se ressemblent dans un même tableau de bord. Un toucher ouvre l'historique de la sonde. Voir [Présentation compacte](#présentation-compacte).
 
@@ -81,7 +86,7 @@ Avec `layout: compact`, le radiateur tient sur une ligne : son icône, son nom e
 *En haut, une carte HOLM Climate compacte ; dessous, deux radiateurs : la pastille de température est la même sur les deux cartes ([#1](https://github.com/kaaribou/holm-radiator-card/issues/1)).*
 
 - **Pastille de température** (🏠 21,8°) : la température de la pièce, avec une décimale. Elle vient de la sonde détectée dans la même pièce que le radiateur, de celle choisie dans **Capteur de température** (`temperature_entity`), ou du thermostat lui-même pour une entité `climate`.
-- **Un toucher** sur la pastille ouvre la fiche de la sonde, avec son historique.
+- **Un toucher** sur la pastille ouvre l'[historique de la température](#historique-de-la-température).
 - **Masquer** : décochez **Température pièce** (`show_temperature: false`) ; l'option masque aussi la température en présentation carte. Sans sonde trouvée, la pastille n'apparaît pas.
 - **Sur une carte étroite** (téléphone), les boutons de mode passent sur une deuxième ligne ; le nom, le chronomètre et la pastille restent sur la première.
 
@@ -90,6 +95,41 @@ type: custom:holm-radiator-card
 entity: select.radiateur_salle_de_bain
 layout: compact
 temperature_entity: sensor.salle_de_bain_temperature   # facultatif : détectée sinon
+```
+
+## Historique de la température
+
+Un toucher sur la température ouvre une fenêtre d'historique, la même que celle de **HOLM Climate Card** :
+
+- en présentation **compacte** : la pastille 🏠 ;
+- en présentation **carte** : la tuile **Pièce** (sous le radiateur).
+
+![Historique de la température d'un radiateur](docs/images/historique.png)
+
+*Données fictives.*
+
+Ce que montre la fenêtre, de haut en bas :
+
+- **En-tête** : le nom du radiateur et **« Température de la pièce »** ; à droite, les **périodes** (6 h, 24 h, 48 h, 7 j ; la période par défaut vient de `graph_hours`) et la croix pour fermer (ou touche Échap, ou toucher à côté).
+- **Statistiques** de la période :
+  - **Actuelle**, **Min**, **Max**, **Moyenne** : la température de la pièce ;
+  - **En chauffe** (liseré orange) : le temps pendant lequel le radiateur a vraiment consommé (puissance au-dessus de 5 W). Seulement si la carte connaît un **capteur de puissance** ;
+  - une tuile par **mode** utilisé (**Confort**, **Confort −1°**, **Confort −2°**, **Éco**, **Hors-gel**), liseré de la couleur du mode : le temps passé dans ce mode. L'arrêt n'a pas de tuile.
+- **Graphique** :
+  - **courbe orange** : la température de la pièce (sonde de la pièce, ou celle du thermostat pour une entité `climate`) ;
+  - **bandes de couleur en fond** : le mode du radiateur à chaque moment, avec les couleurs des boutons de la carte (Confort orange, Confort −1 / −2 ambre, Éco vert, Hors-gel bleu ; rien quand il est à l'arrêt). On voit l'effet de chaque mode sur la température ;
+  - **barre orange en bas** : les moments où le radiateur chauffait vraiment (capteur de puissance) ;
+  - **pointillés blancs** : la consigne, pour une entité `climate` qui en a une ;
+  - **survol / toucher** : une bulle donne l'heure, la température et le mode à ce moment (et la consigne).
+- **Légende** : seulement les éléments présents sur la période.
+
+Pour garder l'historique natif de Home Assistant, choisissez **Toucher sur la température → Historique Home Assistant** dans l'éditeur (`temperature_tap: more-info`).
+
+```yaml
+type: custom:holm-radiator-card
+entity: select.radiateur_bureau
+graph_hours: 48            # période ouverte par défaut (24 par défaut)
+# temperature_tap: more-info   # historique natif de Home Assistant
 ```
 
 ## Minuteur d'arrêt
@@ -124,6 +164,8 @@ Le minuteur est une entité `timer` de Home Assistant et l'arrêt est fait par u
 | `layout` | `card` (carte) ou `compact` (une ligne) | `card` |
 | `show_power` / `show_energy` / `show_temperature` | Afficher la puissance / l'énergie du jour / la température (en compacte : la pastille de température) | `true` |
 | `power_entity` / `energy_entity` / `temperature_entity` | Capteurs à utiliser à la place de ceux détectés | automatique |
+| `temperature_tap` | Toucher sur la température : `holm` (fenêtre d'historique HOLM) ou `more-info` (historique de Home Assistant) | `holm` |
+| `graph_hours` | Période ouverte par défaut dans l'historique, en heures (1 à 168) | `24` |
 | `icon` | Icône | radiateur |
 | `timer_entity` | Minuteur d'arrêt (entité `timer`) : affiche le bouton chronomètre | — |
 | `timer_mode` | Mode pris au démarrage du minuteur si le radiateur est à l'arrêt : `comfort`, `comfort1`, `comfort2`, `eco`, `frost` | `comfort` |

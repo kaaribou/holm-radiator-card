@@ -1,4 +1,4 @@
-/* holm-radiator-card — https://github.com/kaaribou/holm-radiator-card — licence MIT — v1.3.0 */
+/* holm-radiator-card — https://github.com/kaaribou/holm-radiator-card — licence MIT — v1.4.0 */
 /* HOLM Radiator Card — v2
  * Carte pour radiateurs électriques fil pilote (select Off/Comfort/Eco/
  * Anti-freeze/Comfort-1/Comfort-2) ou entité climate à préréglages.
@@ -89,6 +89,23 @@
     "Créer le minuteur et l'arrêt automatique": ["Create the timer and the automatic turn-off", "Timer und automatische Abschaltung erstellen", "Crear el temporizador y el apagado automático", "Crea il timer e lo spegnimento automatico", "Timer en automatische uitschakeling maken", "Criar o temporizador e o desligar automático", "Utwórz timer i automatyczne wyłączanie"],
     "Arrêt automatique installé ✓": ["Automatic turn-off installed ✓", "Automatische Abschaltung eingerichtet ✓", "Apagado automático instalado ✓", "Spegnimento automatico installato ✓", "Automatische uitschakeling geïnstalleerd ✓", "Desligar automático instalado ✓", "Automatyczne wyłączanie zainstalowane ✓"],
     "Option : un bouton chronomètre sur la carte pour chauffer pendant une durée choisie puis arrêter le radiateur, avec le décompte.": ["Option: a stopwatch button on the card to heat for a chosen time and then turn the radiator off, with a countdown.", "Option: eine Stoppuhr-Taste auf der Karte, um für eine gewählte Dauer zu heizen und den Heizkörper danach auszuschalten, mit Countdown.", "Opción: un botón de cronómetro en la tarjeta para calentar durante el tiempo elegido y luego apagar el radiador, con cuenta atrás.", "Opzione: un pulsante cronometro sulla scheda per riscaldare per il tempo scelto e poi spegnere il radiatore, con conto alla rovescia.", "Optie: een stopwatchknop op de kaart om een gekozen tijd te verwarmen en de radiator daarna uit te schakelen, met aftelling.", "Opção: um botão de cronómetro no cartão para aquecer durante o tempo escolhido e depois desligar o radiador, com contagem decrescente.", "Opcja: przycisk stopera na karcie, aby grzać przez wybrany czas, a potem wyłączyć grzejnik, z odliczaniem."],
+    "Historique de la température": ["Temperature history", "Temperaturverlauf", "Historial de temperatura", "Storico della temperatura", "Temperatuurgeschiedenis", "Histórico da temperatura", "Historia temperatury"],
+    "Température de la pièce": ["Room temperature", "Raumtemperatur", "Temperatura de la habitación", "Temperatura della stanza", "Kamertemperatuur", "Temperatura da divisão", "Temperatura w pokoju"],
+    "{n} h": ["{n} h", "{n} h", "{n} h", "{n} h", "{n} u", "{n} h", "{n} godz."],
+    "{n} j": ["{n} d", "{n} T.", "{n} d", "{n} g", "{n} d", "{n} d", "{n} dni"],
+    "{n}h": ["{n}:00", "{n}:00", "{n}:00", "{n}:00", "{n}:00", "{n}:00", "{n}:00"],
+    "Actuelle": ["Current", "Aktuell", "Actual", "Attuale", "Huidig", "Atual", "Obecna"],
+    "Min": ["Min", "Min", "Mín", "Min", "Min", "Mín", "Min"],
+    "Max": ["Max", "Max", "Máx", "Max", "Max", "Máx", "Maks"],
+    "Moyenne": ["Average", "Mittel", "Media", "Media", "Gemiddeld", "Média", "Średnia"],
+    "En chauffe": ["Heating", "Heizt", "Calentando", "In riscaldamento", "Verwarmt", "A aquecer", "Grzeje"],
+    "Consigne": ["Setpoint", "Sollwert", "Consigna", "Setpoint", "Instelwaarde", "Setpoint", "Nastawa"],
+    "Consigne {v}°": ["Setpoint {v}°", "Sollwert {v}°", "Consigna {v}°", "Setpoint {v}°", "Instelwaarde {v}°", "Setpoint {v}°", "Nastawa {v}°"],
+    "Température": ["Temperature", "Temperatur", "Temperatura", "Temperatura", "Temperatuur", "Temperatura", "Temperatura"],
+    "Toucher sur la température": ["Tap on the temperature", "Tippen auf die Temperatur", "Toque en la temperatura", "Tocco sulla temperatura", "Tik op de temperatuur", "Toque na temperatura", "Dotknięcie temperatury"],
+    "Fenêtre HOLM (historique)": ["HOLM window (history)", "HOLM-Fenster (Verlauf)", "Ventana HOLM (historial)", "Finestra HOLM (storico)", "HOLM-venster (geschiedenis)", "Janela HOLM (histórico)", "Okno HOLM (historia)"],
+    "Historique Home Assistant": ["Home Assistant history", "Home-Assistant-Verlauf", "Historial de Home Assistant", "Storico di Home Assistant", "Home Assistant-geschiedenis", "Histórico do Home Assistant", "Historia Home Assistant"],
+    "Durée du graphique par défaut": ["Default graph duration", "Standarddauer des Diagramms", "Duración del gráfico por defecto", "Durata predefinita del grafico", "Standaardduur van de grafiek", "Duração padrão do gráfico", "Domyślny zakres wykresu"],
     "HOLM Radiateur": ["HOLM Radiator", "HOLM Heizkörper", "HOLM Radiador", "HOLM Radiatore", "HOLM Radiator", "HOLM Radiador", "HOLM Grzejnik"],
     "Radiateur électrique fil pilote : ambiance animée selon le mode (Confort, Éco, Hors-gel, Arrêt), puissance et énergie du jour.": ["Pilot-wire electric radiator: animated look by mode (Comfort, Eco, Frost protection, Off), power and today's energy.", "Elektroheizkörper mit Steuerdraht: animierte Darstellung je nach Modus (Komfort, Eco, Frostschutz, Aus), Leistung und Energie des Tages.", "Radiador eléctrico de hilo piloto: ambiente animado según el modo (Confort, Eco, Antihielo, Apagado), potencia y energía del día.", "Radiatore elettrico a filo pilota: atmosfera animata secondo la modalità (Comfort, Eco, Antigelo, Spento), potenza ed energia del giorno.", "Elektrische radiator met stuurdraad: geanimeerde sfeer per modus (Comfort, Eco, Vorstbeveiliging, Uit), vermogen en energie van vandaag.", "Radiador elétrico de fio piloto: ambiente animado conforme o modo (Conforto, Eco, Antigelo, Desligado), potência e energia do dia.", "Grzejnik elektryczny z przewodem sterującym: animacja zależna od trybu (Komfort, Eko, Ochrona przed mrozem, Wył.), moc i dzisiejsza energia."]
   };
@@ -232,6 +249,25 @@
       };
     }
 
+    // #2 : toucher sur la température : fenêtre d'historique HOLM (par défaut) ou historique natif de Home Assistant
+    _tempTap() {
+      const cfg = this._config;
+      const sensor = this._auto.temp;
+      if (cfg.temperature_tap === "more-info") {
+        const id = this._isClimate() && !sensor ? cfg.entity : sensor;
+        if (id) this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: id }, bubbles: true, composed: true }));
+        return;
+      }
+      let dlg = document.querySelector("holm-radiator-graph");
+      if (!dlg) { dlg = document.createElement("holm-radiator-graph"); document.body.appendChild(dlg); }
+      dlg.open(this._hass, {
+        cfg, entity: cfg.entity, climate: this._isClimate(), sensor, power: this._auto.power,
+        name: cfg.name || (this._so && this._so.attributes.friendly_name ? this._so.attributes.friendly_name.replace(/ mode$/i, "") : cfg.entity),
+        hours: Number(cfg.graph_hours) || 24,
+        light: !!(this._hass.themes && this._hass.themes.darkMode === false),
+      });
+    }
+
     // ---------- état ----------
     _isClimate() {
       return this._config.entity.startsWith("climate.");
@@ -373,11 +409,11 @@
       const more = () => this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: this._config.entity }, bubbles: true, composed: true }));
       ["head", "head2"].forEach((id) => this.$(id) && this.$(id).addEventListener("click", more));
       this.$("tmb").addEventListener("click", (e) => { e.stopPropagation(); this._openTimer(); });
-      // #1 : pastille de température (compacte) : un toucher ouvre l'historique de la sonde
-      if (this.$("hcur")) this.$("hcur").addEventListener("click", (e) => {
-        e.stopPropagation();
-        const id = this._isClimate() && !this._auto.temp ? this._config.entity : this._auto.temp;
-        if (id) this.dispatchEvent(new CustomEvent("hass-more-info", { detail: { entityId: id }, bubbles: true, composed: true }));
+      // #1 / #2 : pastille de température (compacte) et tuile « Pièce » (carte) : un toucher ouvre l'historique
+      if (this.$("hcur")) this.$("hcur").addEventListener("click", (e) => { e.stopPropagation(); this._tempTap(); });
+      if (this.$("stats")) this.$("stats").addEventListener("click", (e) => {
+        if (!e.target.closest('[data-k="temp"]')) return;
+        e.stopPropagation(); this._tempTap();
       });
       this._built = true;
     }
@@ -428,11 +464,11 @@
       if (hasPower) stats.push({ icon: "mdi:flash", v: fmtPower(p || 0), t: _("Puissance"), hot: p > ACTIVE_W });
       if (cfg.show_energy && this._auto.energy) stats.push({ icon: "mdi:lightning-bolt-circle", v: fmtEnergy(this._energyToday), t: _("Aujourd'hui") });
       const tv = this._roomTemp();
-      if (tv != null) stats.push({ icon: "mdi:home-thermometer-outline", v: `${fmtN(tv, 1)}°`, t: _("Pièce") });
+      if (tv != null) stats.push({ icon: "mdi:home-thermometer-outline", v: `${fmtN(tv, 1)}°`, t: _("Pièce"), k: "temp" });
       const sb = $("stats");
       sb.style.display = stats.length ? "" : "none";
       sb.dataset.n = stats.length;
-      sb.innerHTML = stats.map((s) => `<div class="stat${s.hot ? " hot" : ""}" title="${s.t}"><ha-icon icon="${s.icon}"></ha-icon><b>${s.v}</b><small>${s.t}</small></div>`).join("");
+      sb.innerHTML = stats.map((s) => `<div class="stat${s.hot ? " hot" : ""}${s.k ? " tap" : ""}"${s.k ? ` data-k="${s.k}"` : ""} title="${s.t}"><ha-icon icon="${s.icon}"></ha-icon><b>${s.v}</b><small>${s.t}</small></div>`).join("");
 
       this._renderModes(mode, false);
     }
@@ -647,6 +683,7 @@
       .stat b { font-size: 12.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
       .stat small { font-size: 9.5px; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
       .stat.hot ha-icon, .stat.hot b { color: rgb(var(--m)); }
+      .stat.tap { cursor: pointer; transition: background .15s; } .stat.tap:hover { background: rgba(255,255,255,.1); }
 
       /* modes */
       .modes { display: flex; gap: 4px; padding: 3px; border-radius: 14px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
@@ -846,7 +883,7 @@
       this._render();
     }
     _data() {
-      return { language: "", layout: "card", show_power: true, show_energy: true, show_temperature: true, ...this._config };
+      return { language: "", layout: "card", show_power: true, show_energy: true, show_temperature: true, temperature_tap: "holm", graph_hours: 24, ...this._config };
     }
     _render() {
       if (!this._hass || !this._config) return;
@@ -862,6 +899,10 @@
             { name: "show_power", selector: { boolean: {} } },
             { name: "show_energy", selector: { boolean: {} } },
             { name: "show_temperature", selector: { boolean: {} } },
+          ] },
+          { type: "grid", name: "", schema: [
+            { name: "temperature_tap", selector: { select: { mode: "dropdown", options: [{ value: "holm", label: "Fenêtre HOLM (historique)" }, { value: "more-info", label: "Historique Home Assistant" }] } } },
+            { name: "graph_hours", selector: { number: { min: 1, max: 168, step: 1, mode: "box", unit_of_measurement: "h" } } },
           ] },
           { type: "expandable", name: "", title: _("Capteurs (détectés automatiquement si vide)"), schema: [
             { name: "power_entity", selector: { entity: { domain: "sensor", device_class: "power" } } },
@@ -879,11 +920,14 @@
           show_power: _("Puissance"), show_energy: _("Énergie du jour"), show_temperature: _("Température pièce"),
           power_entity: _("Capteur de puissance"), energy_entity: _("Capteur d'énergie"), temperature_entity: _("Capteur de température"), icon: _("Icône"), language: _("Langue"),
           timer_entity: _("Minuteur d'arrêt (entité timer)"), timer_mode: _("Mode du minuteur si le radiateur est à l'arrêt"),
+          temperature_tap: _("Toucher sur la température"), graph_hours: _("Durée du graphique par défaut"),
         };
         f.computeLabel = (s) => (L[s.name] ? _(L[s.name]) : s.name);
         f.addEventListener("value-changed", (ev) => {
           ev.stopPropagation();
           this._config = { ...ev.detail.value }; if (!this._config.language) delete this._config.language;
+          if (this._config.temperature_tap === "holm") delete this._config.temperature_tap;
+          if (!this._config.graph_hours || Number(this._config.graph_hours) === 24) delete this._config.graph_hours;
           this._self = true;
           this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: this._config }, bubbles: true, composed: true }));
           setTimeout(() => (this._self = false), 0);
@@ -945,9 +989,237 @@
     }
   }
 
+  // ======================================================================
+  // #2 : fenêtre « historique de la température », sur le modèle de HOLM Climate Card
+  // courbe de la pièce, bandes de couleur selon le mode du radiateur, consigne (climate), temps de chauffe (capteur de puissance)
+  class HolmRadiatorGraph extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: "open" });
+      this._onKey = (e) => { if (e.key === "Escape") this.close(); };
+      this._onResize = () => this._draw();
+    }
+    open(hass, o) {
+      this._hass = hass;
+      setLang(hass, o.cfg);
+      this._o = o;
+      this._hours = o.hours;
+      this._data = null;
+      this._build();
+      document.addEventListener("keydown", this._onKey);
+      window.addEventListener("resize", this._onResize);
+      requestAnimationFrame(() => this.shadowRoot.querySelector(".bg").classList.add("on"));
+      this._load();
+    }
+    close() {
+      document.removeEventListener("keydown", this._onKey);
+      window.removeEventListener("resize", this._onResize);
+      const bg = this.shadowRoot.querySelector(".bg");
+      if (bg) bg.classList.remove("on");
+      setTimeout(() => { this.shadowRoot.innerHTML = ""; }, 220);
+    }
+    _build() {
+      const hl = (h) => (h % 24 === 0 && h >= 48 && h !== 48 ? _("{n} j", { n: h / 24 }) : _("{n} h", { n: h }));
+      const R = [6, 24, 48, 168];
+      if (!R.includes(this._hours)) R.push(this._hours);
+      R.sort((a, b) => a - b);
+      this.shadowRoot.innerHTML = `<style>${HolmRadiatorGraph.css()}</style>
+        <div class="bg${this._o.light ? " light" : ""}"><div class="dlg" role="dialog" aria-label="${esc(_("Historique de la température"))}">
+          <div class="hd"><div class="tt"><b>${esc(this._o.name)}</b><small>${esc(_("Température de la pièce"))}</small></div>
+            <div class="rg">${R.map((h) => `<button data-h="${h}" class="${h === this._hours ? "on" : ""}">${hl(h)}</button>`).join("")}</div>
+            <button class="x" aria-label="${esc(_("Fermer"))}"><ha-icon icon="mdi:close"></ha-icon></button></div>
+          <div class="stats" id="stats"></div>
+          <div class="ch" id="ch"><div class="ld">${esc(_("Chargement…"))}</div></div>
+          <div class="lg" id="lg"></div>
+        </div></div>`;
+      const r = this.shadowRoot;
+      r.querySelector(".bg").addEventListener("click", (e) => { if (e.target.classList.contains("bg")) this.close(); });
+      r.querySelector(".x").addEventListener("click", () => this.close());
+      r.querySelectorAll(".rg button").forEach((b) => b.addEventListener("click", () => {
+        this._hours = Number(b.dataset.h);
+        r.querySelectorAll(".rg button").forEach((x) => x.classList.toggle("on", x === b));
+        this._load();
+      }));
+    }
+    async _load() {
+      const seq = (this._seq = (this._seq || 0) + 1);
+      const o = this._o;
+      const end = new Date(), start = new Date(end - this._hours * 3600e3);
+      const ch = this.shadowRoot.getElementById("ch");
+      if (ch && !this._data) ch.innerHTML = `<div class="ld">${esc(_("Chargement…"))}</div>`;
+      try {
+        const base = { type: "history/history_during_period", start_time: start.toISOString(), end_time: end.toISOString(), significant_changes_only: false };
+        const mini = { minimal_response: true, no_attributes: true };
+        const [re, se, pe] = await Promise.all([
+          this._hass.callWS({ ...base, entity_ids: [o.entity], ...(o.climate ? { minimal_response: false, no_attributes: false } : mini) }),
+          o.sensor ? this._hass.callWS({ ...base, entity_ids: [o.sensor], ...mini }) : null,
+          o.power ? this._hass.callWS({ ...base, entity_ids: [o.power], minimal_response: false, no_attributes: false }) : null,
+        ]);
+        if (seq !== this._seq) return;
+        const t = (x) => (x.lu != null ? x.lu : x.lc) * 1000;
+        let attrs = {};
+        const rad = ((re && re[o.entity]) || []).map((x) => { if (x.a) attrs = { ...attrs, ...x.a }; return { t: t(x), s: x.s, a: attrs }; });
+        const temp = o.sensor
+          ? ((se && se[o.sensor]) || []).map((x) => ({ t: t(x), v: parseFloat(x.s) })).filter((p) => !isNaN(p.v))
+          : rad.map((x) => ({ t: x.t, v: Number(x.a.current_temperature) })).filter((p) => !isNaN(p.v) && p.v !== 0);
+        const modeOf = (x) => (x.s === "unavailable" || x.s === "unknown" ? null : o.climate ? (x.s === "off" ? "off" : norm(x.a.preset_mode) || (x.s === "heat" ? "comfort" : null)) : norm(x.s));
+        const target = o.climate ? rad.map((x) => ({ t: x.t, v: x.s === "off" || x.s === "unavailable" || x.a.temperature == null ? null : Number(x.a.temperature) })) : [];
+        // intervalles : [{ k, t0, t1 }] fusionnés
+        const spans = (rows, keyOf) => {
+          const out = [];
+          rows.forEach((x, i) => {
+            const k = keyOf(x), t1 = i + 1 < rows.length ? rows[i + 1].t : +end;
+            if (!k) return;
+            const last = out[out.length - 1];
+            if (last && last.k === k && last.t1 >= x.t) last.t1 = t1; else out.push({ k, t0: x.t, t1 });
+          });
+          return out;
+        };
+        const modes = spans(rad, modeOf).filter((b) => b.k !== "off");
+        let heat = null;
+        if (o.power && pe && pe[o.power]) {
+          const rows = pe[o.power].map((x) => { const v = parseFloat(x.s), u = x.a && x.a.unit_of_measurement; return { t: t(x), w: isNaN(v) ? null : u === "kW" ? v * 1000 : v }; });
+          heat = spans(rows, (x) => (x.w != null && x.w > ACTIVE_W ? "heat" : null));
+        }
+        this._data = { t0: +start, t1: +end, temp, target, modes, heat };
+        this._draw();
+      } catch (e) {
+        if (ch) ch.innerHTML = `<div class="ld">${esc(_("Erreur"))} : ${esc(e && e.message ? e.message : e)}</div>`;
+      }
+    }
+    _draw() {
+      const d = this._data, ch = this.shadowRoot.getElementById("ch");
+      if (!d || !ch) return;
+      const st = this.shadowRoot.getElementById("stats"), lg = this.shadowRoot.getElementById("lg");
+      if (!d.temp.length) { ch.innerHTML = `<div class="ld">${esc(_("Aucune donnée sur cette période."))}</div>`; st.innerHTML = ""; lg.innerHTML = ""; return; }
+      const W = Math.max(280, ch.clientWidth || 600), H = Math.round(Math.min(340, Math.max(200, W * 0.45)));
+      const P = { l: 34, r: 12, t: 10, b: 24 };
+      const vals = [...d.temp.map((p) => p.v), ...d.target.filter((p) => p.v != null).map((p) => p.v)];
+      let lo = Math.floor(Math.min(...vals) - 0.5), hi = Math.ceil(Math.max(...vals) + 0.5);
+      if (hi - lo < 3) { const m = (hi + lo) / 2; lo = Math.floor(m - 1.5); hi = Math.ceil(m + 1.5); }
+      const x = (t) => P.l + ((t - d.t0) / (d.t1 - d.t0)) * (W - P.l - P.r);
+      const y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (H - P.t - P.b);
+      const fr = (v) => fmtN(v, 1);
+      const ys = []; const yStep = hi - lo > 12 ? 4 : hi - lo > 6 ? 2 : 1;
+      for (let v = Math.ceil(lo / yStep) * yStep; v <= hi; v += yStep) ys.push(v);
+      const hStep = this._hours <= 6 ? 1 : this._hours <= 24 ? 3 : this._hours <= 48 ? 6 : 24;
+      const xs = []; const f = new Date(d.t0); f.setMinutes(0, 0, 0);
+      for (let t = +f; t <= d.t1; t += 3600e3) { const dt = new Date(t); if (t >= d.t0 && (hStep === 24 ? dt.getHours() === 0 : dt.getHours() % hStep === 0)) xs.push(t); }
+      const lbl = (t) => { const dt = new Date(t); return hStep === 24 ? dt.toLocaleDateString(NUMLOC, { weekday: "short", day: "numeric" }) : _("{n}h", { n: dt.getHours() }); };
+      const pts = d.temp.map((p) => [x(Math.max(p.t, d.t0)), y(p.v)]);
+      pts.push([x(d.t1), pts[pts.length - 1][1]]);
+      const line = "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+      const area = line + ` L${x(d.t1).toFixed(1)} ${H - P.b} L${pts[0][0].toFixed(1)} ${H - P.b} Z`;
+      let tg = "", prev = null;
+      d.target.forEach((p, i) => {
+        const t0 = Math.max(p.t, d.t0), t1 = i + 1 < d.target.length ? d.target[i + 1].t : d.t1;
+        if (p.v == null || t1 <= d.t0) { prev = null; return; }
+        tg += (prev == null ? `M${x(t0).toFixed(1)} ${y(p.v).toFixed(1)}` : ` L${x(t0).toFixed(1)} ${y(p.v).toFixed(1)}`) + ` L${x(t1).toFixed(1)} ${y(p.v).toFixed(1)}`;
+        prev = p.v;
+      });
+      const rect = (b, yy, hh, attr) => { const a = x(Math.max(b.t0, d.t0)), z = x(Math.min(b.t1, d.t1)); return z > a ? `<rect ${attr} x="${a.toFixed(1)}" y="${yy}" width="${(z - a).toFixed(1)}" height="${hh}"/>` : ""; };
+      const bands = d.modes.map((b) => rect(b, P.t, H - P.t - P.b, `class="bm" style="fill:rgba(${MODES[b.k].rgb},.16)"`)).join("");
+      const heat = (d.heat || []).map((b) => rect(b, H - P.b - 4, 4, `class="bh"`)).join("");
+      ch.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+        <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient></defs>
+        ${bands}
+        ${ys.map((v) => `<line class="gl" x1="${P.l}" x2="${W - P.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="yl" x="${P.l - 6}" y="${(y(v) + 3.5).toFixed(1)}">${v}°</text>`).join("")}
+        ${xs.map((t) => `<text class="xl" x="${x(t).toFixed(1)}" y="${H - 6}">${lbl(t)}</text>`).join("")}
+        <path class="ar" d="${area}"/>
+        ${tg ? `<path class="tg" d="${tg}"/>` : ""}
+        <path class="ln" d="${line}"/>
+        ${heat}
+        <g class="hv" style="display:none"><line class="hl" y1="${P.t}" y2="${H - P.b}"/><circle r="4"/></g>
+      </svg><div class="tip" style="display:none"></div>`;
+      // statistiques
+      const tv = d.temp.map((p) => p.v);
+      const avg = tv.reduce((a, b) => a + b, 0) / tv.length;
+      const mins = (list) => list.reduce((a, b) => a + Math.max(0, Math.min(b.t1, d.t1) - Math.max(b.t0, d.t0)), 0) / 60000;
+      const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")}` : `${Math.round(m)} min`);
+      const heatMin = d.heat ? mins(d.heat) : null;
+      const seen = MAIN.filter((k) => k !== "off" && d.modes.some((b) => b.k === k)).reverse();
+      st.innerHTML = `<div><small>${esc(_("Actuelle"))}</small><b>${fr(tv[tv.length - 1])}°</b></div><div><small>${esc(_("Min"))}</small><b>${fr(Math.min(...tv))}°</b></div><div><small>${esc(_("Max"))}</small><b>${fr(Math.max(...tv))}°</b></div><div><small>${esc(_("Moyenne"))}</small><b>${fr(avg)}°</b></div>`
+        + (heatMin != null ? `<div class="sh"><small>${esc(_("En chauffe"))}</small><b>${dur(heatMin)}</b></div>` : "")
+        + seen.map((k) => { const m = mins(d.modes.filter((b) => b.k === k)); return m > 0.5 ? `<div class="sm" style="--c:${MODES[k].rgb}"><small>${esc(_(MODES[k].label))}</small><b>${dur(m)}</b></div>` : ""; }).join("");
+      lg.innerHTML = `<span><i class="lt"></i>${esc(_("Température"))}</span>`
+        + (tg ? `<span><i class="lc"></i>${esc(_("Consigne"))}</span>` : "")
+        + seen.map((k) => `<span><i class="lm" style="background:rgba(${MODES[k].rgb},.45)"></i>${esc(_(MODES[k].label))}</span>`).join("")
+        + (d.heat ? `<span><i class="lh"></i>${esc(_("En chauffe"))}</span>` : "");
+      // survol
+      const svg = ch.querySelector("svg"), hv = ch.querySelector(".hv"), tip = ch.querySelector(".tip");
+      const at = (arr, t) => { let r = null; for (const p of arr) { if (p.t <= t) r = p; else break; } return r; };
+      const mAt = (t) => { const b = d.modes.find((m) => m.t0 <= t && t < m.t1); return b ? MODES[b.k] : MODES.off; };
+      const show = (ev) => {
+        const rc = svg.getBoundingClientRect();
+        const px = ((ev.clientX - rc.left) / rc.width) * W;
+        if (px < P.l || px > W - P.r) { hv.style.display = "none"; tip.style.display = "none"; return; }
+        const t = d.t0 + ((px - P.l) / (W - P.l - P.r)) * (d.t1 - d.t0);
+        const p = at(d.temp, t) || d.temp[0], c = at(d.target, t), m = mAt(t);
+        hv.style.display = ""; hv.querySelector("line").setAttribute("x1", px); hv.querySelector("line").setAttribute("x2", px);
+        hv.querySelector("circle").setAttribute("cx", px); hv.querySelector("circle").setAttribute("cy", y(p.v));
+        tip.style.display = "";
+        tip.innerHTML = `<small>${new Date(t).toLocaleString(NUMLOC, { weekday: "short", hour: "2-digit", minute: "2-digit" })}</small><b>${fr(p.v)}°</b><span style="color:rgb(${m.rgb})">${esc(_(m.label))}</span>${c && c.v != null ? `<span>${esc(_("Consigne {v}°", { v: fr(c.v) }))}</span>` : ""}`;
+        const tx = (px / W) * rc.width;
+        tip.style.left = `${Math.min(Math.max(tx, 60), rc.width - 60)}px`;
+      };
+      svg.addEventListener("pointermove", show);
+      svg.addEventListener("pointerdown", show);
+      svg.addEventListener("pointerleave", () => { hv.style.display = "none"; tip.style.display = "none"; });
+    }
+    static css() {
+      return `
+      .bg { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+        background: rgba(4,8,12,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .2s;
+        font-family: var(--ha-font-family-body, var(--paper-font-body1_-_font-family, system-ui, sans-serif)); }
+      .bg.on { opacity: 1; }
+      .dlg { width: 100%; max-width: 760px; max-height: 100%; overflow: auto; box-sizing: border-box; padding: 16px; border-radius: 22px; color: #e6f2f5;
+        background: linear-gradient(160deg, rgba(22,30,40,.98), rgba(10,15,22,.99)); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 20px 60px rgba(0,0,0,.5);
+        transform: translateY(12px) scale(.98); transition: transform .22s; }
+      .bg.on .dlg { transform: none; }
+      button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+      .hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .tt { flex: 1; min-width: 140px; display: flex; flex-direction: column; } .tt b { font-size: 16px; } .tt small { font-size: 12px; color: rgba(220,235,240,.62); }
+      .rg { display: flex; gap: 3px; padding: 3px; border-radius: 12px; background: rgba(0,0,0,.3); }
+      .rg button { height: 30px; padding: 0 10px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: rgba(220,235,240,.7); }
+      .rg button.on { color: #fff; background: rgba(255,128,48,.85); }
+      .x { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); }
+      .x ha-icon { --mdc-icon-size: 18px; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin: 12px 0 8px; }
+      .stats div { min-width: 0; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.05); display: flex; flex-direction: column; }
+      .stats small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: rgba(220,235,240,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .stats b { font-size: 17px; font-variant-numeric: tabular-nums; }
+      .stats .sm { box-shadow: inset 3px 0 0 rgb(var(--c)); } .stats .sh { box-shadow: inset 3px 0 0 #ff6a1e; }
+      .ch { position: relative; min-height: 200px; }
+      .ch svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+      .ld { display: grid; place-items: center; min-height: 200px; font-size: 13px; color: rgba(220,235,240,.62); text-align: center; }
+      .gl { stroke: rgba(255,255,255,.07); } .yl, .xl { fill: rgba(220,235,240,.55); font-size: 10.5px; } .yl { text-anchor: end; } .xl { text-anchor: middle; }
+      .ar { fill: url(#ga); } .ln { fill: none; stroke: #ff9a4a; stroke-width: 2.2; stroke-linejoin: round; }
+      .tg { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .bh { fill: #ff6a1e; }
+      .hl { stroke: rgba(255,255,255,.35); stroke-dasharray: 3 3; } .hv circle { fill: #fff; stroke: #ff9a4a; stroke-width: 2; }
+      .tip { position: absolute; top: 4px; transform: translateX(-50%); padding: 6px 9px; border-radius: 10px; background: rgba(15,22,30,.95); box-shadow: 0 6px 18px rgba(0,0,0,.4);
+        display: flex; flex-direction: column; align-items: center; pointer-events: none; font-size: 12px; white-space: nowrap; }
+      .tip small { color: rgba(220,235,240,.6); font-size: 11px; } .tip b { font-size: 15px; } .tip span { color: rgba(220,235,240,.75); font-size: 11px; font-weight: 600; }
+      .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 11.5px; color: rgba(220,235,240,.65); }
+      .lg span { display: flex; align-items: center; gap: 5px; } .lg i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+      .lt { background: #ff9a4a; } .lc { background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 7px); } .lm { height: 9px !important; } .lh { height: 4px !important; background: #ff6a1e; }
+      .bg.light { background: rgba(226,232,240,.6); }
+      .bg.light .dlg { color: #16202a; background: linear-gradient(160deg, rgba(255,255,255,.99), rgba(241,245,249,.99)); border-color: rgba(15,23,42,.08); box-shadow: 0 20px 60px rgba(15,23,42,.18); }
+      .bg.light .tt small, .bg.light .stats small, .bg.light .ld, .bg.light .tip small, .bg.light .lg { color: rgba(22,32,42,.6); }
+      .bg.light .rg { background: rgba(15,23,42,.06); } .bg.light .rg button { color: rgba(22,32,42,.7); } .bg.light .rg button.on { color: #fff; }
+      .bg.light .x, .bg.light .stats div { background: rgba(15,23,42,.05); }
+      .bg.light .gl { stroke: rgba(15,23,42,.08); } .bg.light .yl, .bg.light .xl { fill: rgba(22,32,42,.55); }
+      .bg.light .tg { stroke: rgba(15,23,42,.6); } .bg.light .hl { stroke: rgba(15,23,42,.3); }
+      .bg.light .tip { background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(15,23,42,.15); } .bg.light .tip span { color: rgba(22,32,42,.7); }
+      .bg.light .lc { background: repeating-linear-gradient(90deg, #475569 0 4px, transparent 4px 7px); }
+      @media (max-width: 480px) { .bg { padding: 8px; align-items: flex-end; } .dlg { border-radius: 22px 22px 14px 14px; padding: 12px; } }`;
+    }
+  }
+
   if (!customElements.get("holm-radiator-card")) customElements.define("holm-radiator-card", HolmRadiatorCard);
   if (!customElements.get("holm-radiator-timer")) customElements.define("holm-radiator-timer", HolmRadiatorTimer);
   if (!customElements.get("holm-radiator-card-editor")) customElements.define("holm-radiator-card-editor", HolmRadiatorCardEditor);
+  if (!customElements.get("holm-radiator-graph")) customElements.define("holm-radiator-graph", HolmRadiatorGraph);
   window.customCards = window.customCards || [];
   if (!window.customCards.some((c) => c.type === "holm-radiator-card")) {
     setLang(document.querySelector("home-assistant")?.hass);
@@ -960,4 +1232,4 @@
   }
 })();
 
-console.info("%c HOLM-RADIATOR %c 1.3.0 ", "background:#ff7a28;color:#111;border-radius:3px 0 0 3px", "background:#123;color:#fff;border-radius:0 3px 3px 0");
+console.info("%c HOLM-RADIATOR %c 1.4.0 ", "background:#ff7a28;color:#111;border-radius:3px 0 0 3px", "background:#123;color:#fff;border-radius:0 3px 3px 0");
